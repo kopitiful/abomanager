@@ -1,0 +1,9 @@
+build/
+.gradle/
+local.properties
+*.keystore
+abomanager.keystore
+**/.DS_Store
+docs/signal-*
+docs/abowachter.apk
+docs/abowächter.apk

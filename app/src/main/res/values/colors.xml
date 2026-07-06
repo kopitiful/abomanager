@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aw_red">#E84444</color>
+    <color name="aw_red_dark">#C43030</color>
+    <color name="aw_navy">#2A3078</color>
+    <color name="aw_navy_light">#3D4BAF</color>
+    <color name="aw_gray">#94A3B8</color>
+    <color name="aw_surface">#F8F9FE</color>
+</resources>
