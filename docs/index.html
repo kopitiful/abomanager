@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AboWächter – Abos im Griff</title>
-<meta name="description" content="Verwalte alle deine Abonnements. Offline, werbefrei, kein Login. Mit Fotoscan und zuverlässigen Alarmen.">
+<meta name="description" content="Verwalte alle deine Abonnements. Offline, werbefrei, kein Login. Met fotoscan en betrouwbare alarmen.">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,6 +18,20 @@
   }
 
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--white); color: #1A1C2E; }
+
+  /* ── LANG SWITCHER ── */
+  .lang-bar {
+    position: fixed; top: 0; right: 0; z-index: 100;
+    padding: 10px 16px;
+    display: flex; gap: 8px;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.9); border: 1px solid rgba(42,48,120,0.25);
+    border-radius: 20px; padding: 4px 14px; font-size: 0.82rem;
+    font-weight: 700; cursor: pointer; color: var(--navy);
+    transition: background 0.15s, color 0.15s;
+  }
+  .lang-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
   /* ── HERO ── */
   .hero {
@@ -92,133 +106,219 @@
   /* ── FOOTER ── */
   footer { background: var(--light); text-align: center; padding: 32px 20px; font-size: 0.85rem; color: var(--gray); }
   footer a { color: var(--navy2); text-decoration: none; }
+
+  /* ── LANGUAGE VISIBILITY ── */
+  [data-lang] { display: none; }
+  .lang-de [data-lang="de"] { display: revert; }
+  .lang-nl [data-lang="nl"] { display: revert; }
 </style>
 </head>
-<body>
+<body class="lang-de">
+
+<!-- LANG SWITCHER -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('de')">DE</button>
+  <button class="lang-btn" onclick="setLang('nl')">NL</button>
+</div>
 
 <!-- HERO -->
 <section class="hero">
   <img src="playstore_icon_512.png" alt="AboWächter Logo" class="logo">
   <h1>AboWächter</h1>
-  <p class="tagline">Alle Abos im Blick. Offline, werbefrei, kein Login.</p>
+
+  <p class="tagline" data-lang="de">Alle Abos im Blick. Offline, werbefrei, kein Login.</p>
+  <p class="tagline" data-lang="nl">Al je abonnementen in één oogopslag. Offline, zonder reclame, geen account.</p>
 
   <div class="badges">
-    <span class="badge">📵 Kein Konto</span>
-    <span class="badge">🔒 Keine Werbung</span>
-    <span class="badge">📷 Fotoscan</span>
-    <span class="badge">🔔 Zuverlässige Alarme</span>
-    <span class="badge">🆓 Kostenlos</span>
+    <span class="badge" data-lang="de">📵 Kein Konto</span>
+    <span class="badge" data-lang="nl">📵 Geen account</span>
+    <span class="badge" data-lang="de">🔒 Keine Werbung</span>
+    <span class="badge" data-lang="nl">🔒 Geen reclame</span>
+    <span class="badge" data-lang="de">📷 Fotoscan</span>
+    <span class="badge" data-lang="nl">📷 Fotoscan</span>
+    <span class="badge" data-lang="de">🔔 Zuverlässige Alarme</span>
+    <span class="badge" data-lang="nl">🔔 Betrouwbare alarmen</span>
+    <span class="badge" data-lang="de">🆓 Kostenlos</span>
+    <span class="badge" data-lang="nl">🆓 Gratis</span>
   </div>
 
   <a href="https://github.com/kopitiful/abomanager/releases/download/v1.0/abowachter.apk" class="btn-download">
     <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.84v4h5.66V9h3.84L12 2z"/></svg>
-    APK herunterladen
+    <span data-lang="de">APK herunterladen</span>
+    <span data-lang="nl">APK downloaden</span>
   </a>
   <p class="version-note">Android 8.0+ · Version 1.0 · ~20 MB</p>
 
   <div class="install-hint">
-    <strong>📌 Hinweis zur Installation</strong>
-    Da die App nicht aus dem Play Store kommt, musst du einmalig in den Android-Einstellungen „Installation aus unbekannten Quellen" erlauben. Eine Schritt-für-Schritt-Anleitung findest du weiter unten.
+    <strong data-lang="de">📌 Hinweis zur Installation</strong>
+    <strong data-lang="nl">📌 Installatie-opmerking</strong>
+    <span data-lang="de">Da die App nicht aus dem Play Store kommt, musst du einmalig in den Android-Einstellungen „Installation aus unbekannten Quellen" erlauben. Eine Schritt-für-Schritt-Anleitung findest du weiter unten.</span>
+    <span data-lang="nl">Omdat de app niet uit de Play Store komt, moet je eenmalig in de Android-instellingen „Installatie uit onbekende bronnen" toestaan. Hieronder vind je een stapsgewijze handleiding.</span>
   </div>
 </section>
 
 <!-- FEATURES -->
 <section class="features">
-  <h2>Was kann AboWächter?</h2>
+  <h2 data-lang="de">Was kann AboWächter?</h2>
+  <h2 data-lang="nl">Wat kan AboWächter?</h2>
   <div class="grid">
     <div class="card">
       <div class="icon">📷</div>
-      <h3>Fotoscan</h3>
-      <p>Einfach die Rechnung fotografieren – die App erkennt Anbieter, Preis und Datum automatisch. Funktioniert komplett offline.</p>
+      <h3 data-lang="de">Fotoscan</h3>
+      <h3 data-lang="nl">Fotoscan</h3>
+      <p data-lang="de">Einfach die Rechnung fotografieren – die App erkennt Anbieter, Preis und Datum automatisch. Funktioniert komplett offline.</p>
+      <p data-lang="nl">Fotografeer gewoon je factuur – de app herkent aanbieder, prijs en datum automatisch. Werkt volledig offline.</p>
     </div>
     <div class="card">
       <div class="icon">🔔</div>
-      <h3>Zuverlässige Alarme</h3>
-      <p>7 Tage vorher und 24 Stunden vorher. Die Benachrichtigungen funktionieren auch im Energiesparmodus – kein Abo wird mehr vergessen.</p>
+      <h3 data-lang="de">Zuverlässige Alarme</h3>
+      <h3 data-lang="nl">Betrouwbare alarmen</h3>
+      <p data-lang="de">7 Tage vorher und 24 Stunden vorher. Die Benachrichtigungen funktionieren auch im Energiesparmodus – kein Abo wird mehr vergessen.</p>
+      <p data-lang="nl">7 dagen van tevoren en 24 uur van tevoren. De meldingen werken ook in de energiespaarstand – geen abonnement wordt vergeten.</p>
     </div>
     <div class="card">
       <div class="icon">⏸</div>
-      <h3>Sparrechner</h3>
-      <p>Pausiere Abos mit einem Tippen und sieh sofort wie viel du im Monat sparst. Reaktivieren ist genauso einfach.</p>
+      <h3 data-lang="de">Sparrechner</h3>
+      <h3 data-lang="nl">Bespaarcalculator</h3>
+      <p data-lang="de">Pausiere Abos mit einem Tippen und sieh sofort wie viel du im Monat sparst. Reaktivieren ist genauso einfach.</p>
+      <p data-lang="nl">Pauzeer abonnementen met één tik en zie direct hoeveel je per maand bespaart. Opnieuw activeren is even eenvoudig.</p>
     </div>
     <div class="card">
       <div class="icon">🧪</div>
-      <h3>Testphasen</h3>
-      <p>Trag das Enddatum deiner Testphase ein. Du bekommst 3 Tage und 24 Stunden vorher Bescheid – bevor automatisch abgebucht wird.</p>
+      <h3 data-lang="de">Testphasen</h3>
+      <h3 data-lang="nl">Proefperiodes</h3>
+      <p data-lang="de">Trag das Enddatum deiner Testphase ein. Du bekommst 3 Tage und 24 Stunden vorher Bescheid – bevor automatisch abgebucht wird.</p>
+      <p data-lang="nl">Voer de einddatum van je proefperiode in. Je krijgt 3 dagen en 24 uur van tevoren een melding – voordat automatisch wordt afgeschreven.</p>
     </div>
     <div class="card">
       <div class="icon">📈</div>
-      <h3>Preisverlauf</h3>
-      <p>Hat Netflix die Preise erhöht? AboWächter speichert jede Preisänderung automatisch mit Datum.</p>
+      <h3 data-lang="de">Preisverlauf</h3>
+      <h3 data-lang="nl">Prijsgeschiedenis</h3>
+      <p data-lang="de">Hat Netflix die Preise erhöht? AboWächter speichert jede Preisänderung automatisch mit Datum.</p>
+      <p data-lang="nl">Heeft Netflix de prijzen verhoogd? AboWächter slaat elke prijswijziging automatisch op met datum.</p>
     </div>
     <div class="card">
       <div class="icon">👥</div>
-      <h3>Geteilte Abos</h3>
-      <p>Teilst du ein Abo mit Freunden oder der Familie? Die App rechnet deinen genauen Anteil aus.</p>
+      <h3 data-lang="de">Geteilte Abos</h3>
+      <h3 data-lang="nl">Gedeelde abonnementen</h3>
+      <p data-lang="de">Teilst du ein Abo mit Freunden oder der Familie? Die App rechnet deinen genauen Anteil aus.</p>
+      <p data-lang="nl">Deel je een abonnement met vrienden of familie? De app berekent jouw exacte aandeel.</p>
     </div>
     <div class="card">
       <div class="icon">📦</div>
-      <h3>Mehrere Fotos auf einmal</h3>
-      <p>Scanne mehrere Rechnungen gleichzeitig und füge alle Abos in einem Schritt hinzu.</p>
+      <h3 data-lang="de">Mehrere Fotos auf einmal</h3>
+      <h3 data-lang="nl">Meerdere foto's tegelijk</h3>
+      <p data-lang="de">Scanne mehrere Rechnungen gleichzeitig und füge alle Abos in einem Schritt hinzu.</p>
+      <p data-lang="nl">Scan meerdere facturen tegelijk en voeg alle abonnementen in één stap toe.</p>
     </div>
     <div class="card">
       <div class="icon">🔄</div>
-      <h3>Flexible Zyklen</h3>
-      <p>Monatlich, quartalsweise, halbjährlich, jährlich oder alle 2 Jahre. Auch Miete und Versicherungen lassen sich eintragen.</p>
+      <h3 data-lang="de">Flexible Zyklen</h3>
+      <h3 data-lang="nl">Flexibele cycli</h3>
+      <p data-lang="de">Monatlich, quartalsweise, halbjährlich, jährlich oder alle 2 Jahre. Auch Miete und Versicherungen lassen sich eintragen.</p>
+      <p data-lang="nl">Maandelijks, per kwartaal, halfjaarlijks, jaarlijks of elke 2 jaar. Ook huur en verzekeringen zijn in te voeren.</p>
     </div>
   </div>
 </section>
 
 <!-- USP -->
 <section class="usp">
-  <h2>Anders als die Konkurrenz</h2>
+  <h2 data-lang="de">Anders als die Konkurrenz</h2>
+  <h2 data-lang="nl">Anders dan de concurrentie</h2>
   <div class="usp-row">
-    <div class="usp-item"><span>🚫</span>Kein Login<br>erforderlich</div>
-    <div class="usp-item"><span>📵</span>Keine Werbung<br>nirgendwo</div>
-    <div class="usp-item"><span>♾️</span>Unbegrenzte<br>Abos kostenlos</div>
-    <div class="usp-item"><span>🔒</span>Daten bleiben<br>auf dem Handy</div>
-    <div class="usp-item"><span>⚡</span>Funktioniert<br>offline</div>
+    <div class="usp-item">
+      <span>🚫</span>
+      <span data-lang="de">Kein Login<br>erforderlich</span>
+      <span data-lang="nl">Geen login<br>vereist</span>
+    </div>
+    <div class="usp-item">
+      <span>📵</span>
+      <span data-lang="de">Keine Werbung<br>nirgendwo</span>
+      <span data-lang="nl">Geen reclame<br>nergens</span>
+    </div>
+    <div class="usp-item">
+      <span>♾️</span>
+      <span data-lang="de">Unbegrenzte<br>Abos kostenlos</span>
+      <span data-lang="nl">Onbeperkte<br>abos gratis</span>
+    </div>
+    <div class="usp-item">
+      <span>🔒</span>
+      <span data-lang="de">Daten bleiben<br>auf dem Handy</span>
+      <span data-lang="nl">Gegevens blijven<br>op je telefoon</span>
+    </div>
+    <div class="usp-item">
+      <span>⚡</span>
+      <span data-lang="de">Funktioniert<br>offline</span>
+      <span data-lang="nl">Werkt<br>offline</span>
+    </div>
   </div>
 </section>
 
 <!-- HOW TO INSTALL -->
 <section class="howto">
-  <h2>So installierst du die App</h2>
+  <h2 data-lang="de">So installierst du die App</h2>
+  <h2 data-lang="nl">Zo installeer je de app</h2>
   <div class="steps">
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-text">
-        <h4>APK herunterladen</h4>
-        <p>Tippe oben auf „APK herunterladen" – die Datei landet in deinem Download-Ordner.</p>
+        <h4 data-lang="de">APK herunterladen</h4>
+        <h4 data-lang="nl">APK downloaden</h4>
+        <p data-lang="de">Tippe oben auf „APK herunterladen" – die Datei landet in deinem Download-Ordner.</p>
+        <p data-lang="nl">Tik bovenaan op „APK downloaden" – het bestand komt in je downloadmap terecht.</p>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-text">
-        <h4>Unbekannte Quellen erlauben</h4>
-        <p>Gehe zu Einstellungen → Apps → Spezielle App-Zugriffe → Unbekannte Apps installieren → wähle deinen Browser → erlaube die Installation.</p>
+        <h4 data-lang="de">Unbekannte Quellen erlauben</h4>
+        <h4 data-lang="nl">Onbekende bronnen toestaan</h4>
+        <p data-lang="de">Gehe zu Einstellungen → Apps → Spezielle App-Zugriffe → Unbekannte Apps installieren → wähle deinen Browser → erlaube die Installation.</p>
+        <p data-lang="nl">Ga naar Instellingen → Apps → Speciale app-toegang → Onbekende apps installeren → kies je browser → sta installatie toe.</p>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-text">
-        <h4>APK öffnen und installieren</h4>
-        <p>Öffne die heruntergeladene Datei aus dem Download-Ordner und tippe auf „Installieren".</p>
+        <h4 data-lang="de">APK öffnen und installieren</h4>
+        <h4 data-lang="nl">APK openen en installeren</h4>
+        <p data-lang="de">Öffne die heruntergeladene Datei aus dem Download-Ordner und tippe auf „Installieren".</p>
+        <p data-lang="nl">Open het gedownloade bestand vanuit je downloadmap en tik op „Installeren".</p>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-text">
-        <h4>Fertig</h4>
-        <p>AboWächter erscheint auf deinem Homescreen. Beim ersten Start wird die Batterie-Optimierung deaktiviert – für zuverlässige Alarme einfach bestätigen.</p>
+        <h4 data-lang="de">Fertig</h4>
+        <h4 data-lang="nl">Klaar</h4>
+        <p data-lang="de">AboWächter erscheint auf deinem Homescreen. Beim ersten Start wird die Batterie-Optimierung deaktiviert – für zuverlässige Alarme einfach bestätigen.</p>
+        <p data-lang="nl">AboWächter verschijnt op je startscherm. Bij de eerste start wordt de batterijoptimalisatie uitgeschakeld – bevestig dit voor betrouwbare alarmen.</p>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>AboWächter · Entwickelt von Tim Hübner · <a href="datenschutz.html">Datenschutzerklärung</a></p>
+  <p>AboWächter · <span data-lang="de">Entwickelt von</span><span data-lang="nl">Ontwikkeld door</span> Tim Hübner · <a href="datenschutz.html">Datenschutzerklärung / Privacybeleid</a></p>
 </footer>
+
+<script>
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
+    });
+    localStorage.setItem('abowachter-lang', lang);
+  }
+
+  (function() {
+    var saved = localStorage.getItem('abowachter-lang');
+    var browser = (navigator.language || navigator.userLanguage || '').slice(0, 2).toLowerCase();
+    var lang = saved || (browser === 'nl' ? 'nl' : 'de');
+    setLang(lang);
+  })();
+</script>
 
 </body>
 </html>
