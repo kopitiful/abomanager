@@ -59,6 +59,18 @@
   .btn-download svg { width: 22px; height: 22px; fill: white; }
   .version-note { margin-top: 12px; font-size: 0.8rem; opacity: 0.6; }
 
+  /* ── DOWNLOAD GATE ── */
+  .gate { display: flex; flex-direction: column; align-items: center; }
+  .gate-label { display: block; font-size: 0.85rem; opacity: 0.85; margin-bottom: 10px; }
+  .gate-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .gate-row input {
+    padding: 14px 18px; border-radius: 50px; border: none;
+    font-size: 1rem; min-width: 240px; font-family: inherit;
+  }
+  .gate-row button { border: none; cursor: pointer; font-family: inherit; }
+  .gate-hint { max-width: 420px; margin: 12px auto 0; font-size: 0.78rem; opacity: 0.7; }
+  .gate-error { color: #FFD1D1; font-size: 0.85rem; margin-top: 8px; min-height: 1.2em; }
+
   /* ── INSTALL HINT ── */
   .install-hint {
     background: #FFF8E1; border-left: 4px solid #FFC107;
@@ -142,11 +154,28 @@
     <span class="badge" data-lang="nl">🆓 Gratis</span>
   </div>
 
-  <a href="https://github.com/kopitiful/abomanager/releases/download/v1.0/abowachter.apk" class="btn-download">
-    <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.84v4h5.66V9h3.84L12 2z"/></svg>
-    <span data-lang="de">APK herunterladen</span>
-    <span data-lang="nl">APK downloaden</span>
-  </a>
+  <div id="gate" class="gate">
+    <form id="gate-form" class="gate-form">
+      <label for="gate-email" class="gate-label" data-lang="de">E-Mail-Adresse für den Download</label>
+      <label for="gate-email" class="gate-label" data-lang="nl">E-mailadres voor de download</label>
+      <div class="gate-row">
+        <input type="email" id="gate-email" required placeholder="du@beispiel.de">
+        <button type="submit" class="btn-download">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.84v4h5.66V9h3.84L12 2z"/></svg>
+          <span data-lang="de">Freischalten</span>
+          <span data-lang="nl">Vrijgeven</span>
+        </button>
+      </div>
+      <p class="gate-hint" data-lang="de">Wir nutzen deine E-Mail nur, um dich bei Bedarf über App-Updates zu informieren. Keine Werbung.</p>
+      <p class="gate-hint" data-lang="nl">We gebruiken je e-mail alleen om je eventueel over app-updates te informeren. Geen reclame.</p>
+      <p id="gate-error" class="gate-error"></p>
+    </form>
+    <a id="gate-download" href="https://github.com/kopitiful/abomanager/releases/download/v1.0/abowachter.apk" class="btn-download" style="display:none">
+      <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18L5.33 9h3.84v4h5.66V9h3.84L12 2z"/></svg>
+      <span data-lang="de">APK herunterladen</span>
+      <span data-lang="nl">APK downloaden</span>
+    </a>
+  </div>
   <p class="version-note">Android 8.0+ · Version 1.0 · ~20 MB</p>
 
   <div class="install-hint">
@@ -303,12 +332,16 @@
 </footer>
 
 <script>
+  var emailPlaceholders = { de: 'du@beispiel.de', nl: 'jij@voorbeeld.nl' };
+
   function setLang(lang) {
     document.body.className = 'lang-' + lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('.lang-btn').forEach(function(btn) {
       btn.classList.toggle('active', btn.textContent === lang.toUpperCase());
     });
+    var emailInput = document.getElementById('gate-email');
+    if (emailInput) emailInput.placeholder = emailPlaceholders[lang] || emailPlaceholders.de;
     localStorage.setItem('abowachter-lang', lang);
   }
 
@@ -317,6 +350,47 @@
     var browser = (navigator.language || navigator.userLanguage || '').slice(0, 2).toLowerCase();
     var lang = saved || (browser === 'nl' ? 'nl' : 'de');
     setLang(lang);
+  })();
+
+  (function() {
+    var form = document.getElementById('gate-form');
+    var errorEl = document.getElementById('gate-error');
+    var downloadLink = document.getElementById('gate-download');
+    if (!form) return;
+
+    if (localStorage.getItem('abowachter-unlocked') === '1') {
+      form.style.display = 'none';
+      downloadLink.style.display = 'inline-flex';
+    }
+
+    form.addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      errorEl.textContent = '';
+      var email = document.getElementById('gate-email').value.trim();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      })
+        .then(function(res) {
+          if (!res.ok) throw new Error('failed');
+          return res.json();
+        })
+        .then(function() {
+          localStorage.setItem('abowachter-unlocked', '1');
+          form.style.display = 'none';
+          downloadLink.style.display = 'inline-flex';
+        })
+        .catch(function() {
+          errorEl.textContent = document.documentElement.lang === 'nl'
+            ? 'Er ging iets mis. Probeer het opnieuw.'
+            : 'Etwas ist schiefgelaufen. Bitte erneut versuchen.';
+          btn.disabled = false;
+        });
+    });
   })();
 </script>
 
